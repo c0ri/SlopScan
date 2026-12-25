@@ -4,7 +4,9 @@ services:
     container_name: slopscan
     restart: unless-stopped
     ports:
-      - "8765:8765"
+      # Localhost only: the API has no authentication, and ports published by
+      # Docker bypass host firewalls such as UFW.
+      - "127.0.0.1:8765:8765"
     environment:
       # Optional: raises SlopScan's own GitHub API rate limit for the
       # repo-richness signal from 60/hr (unauthenticated) to 5000/hr.
